@@ -3,6 +3,10 @@
     <Project Path="src/PoeChatBot.Host/PoeChatBot.Host.csproj" />
     <Project Path="src/PoeChatBot.BuildingBlocks/PoeChatBot.BuildingBlocks.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Chat/">
+    <Project Path="src/Modules/Chat/PoeChatBot.Modules.Chat/PoeChatBot.Modules.Chat.csproj" />
+    <Project Path="src/Modules/Chat/PoeChatBot.Modules.Chat.Contracts/PoeChatBot.Modules.Chat.Contracts.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PoeChatBot.UnitTests/PoeChatBot.UnitTests.csproj" />
     <Project Path="tests/PoeChatBot.ArchitectureTests/PoeChatBot.ArchitectureTests.csproj" />
