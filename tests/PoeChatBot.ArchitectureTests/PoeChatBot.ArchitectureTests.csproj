@@ -15,5 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PoeChatBot.Host\PoeChatBot.Host.csproj" />
     <ProjectReference Include="..\..\src\PoeChatBot.BuildingBlocks\PoeChatBot.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Chat\PoeChatBot.Modules.Chat\PoeChatBot.Modules.Chat.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Chat\PoeChatBot.Modules.Chat.Contracts\PoeChatBot.Modules.Chat.Contracts.csproj" />
   </ItemGroup>
 </Project>
