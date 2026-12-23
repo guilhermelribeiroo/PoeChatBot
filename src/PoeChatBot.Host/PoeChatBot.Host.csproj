@@ -1,5 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup>  <UserSecretsId>279b2746-3c28-415d-8f5f-a00c7fcdd37f</UserSecretsId>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\PoeChatBot.BuildingBlocks\PoeChatBot.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Modules\Chat\PoeChatBot.Modules.Chat\PoeChatBot.Modules.Chat.csproj" />
   </ItemGroup>
 </Project>
