@@ -14,7 +14,7 @@ This is a **learning project** for AI Engineering: RAG, evaluation, tools/agents
 | Area | Technology |
 |---|---|
 | Backend | C# / .NET 10, ASP.NET Core (minimal APIs), REST + SSE streaming |
-| LLM | OpenAI API through Microsoft.Extensions.AI (`IChatClient`, `IEmbeddingGenerator`) |
+| LLM | OpenAI API or OpenAI-compatible endpoint (e.g. local Ollama) through Microsoft.Extensions.AI (`IChatClient`, `IEmbeddingGenerator`) |
 | Agents | Microsoft Agent Framework (Phase 5 onwards) |
 | Database | PostgreSQL + pgvector, Entity Framework Core |
 | Frontend | React + TypeScript (strict), Vite |
@@ -128,7 +128,8 @@ npm test
 
 ## Secrets and configuration
 
-- `OPENAI_API_KEY` comes from user-secrets or environment variables. Never commit keys, never hardcode them, never put them in `appsettings*.json`.
+- `OPENAI_API_KEY` (or `Ai:ApiKey`) comes from user-secrets or environment variables. Never commit keys, never hardcode them, never put them in `appsettings*.json`.
+- `Ai:Endpoint` and `Ai:ChatModel` come from configuration; `appsettings.Development.json` points to a local OpenAI-compatible endpoint (Ollama). When `Ai:Endpoint` is set without a key, a placeholder credential is used; without `Ai:Endpoint`, an API key is required.
 - Keep `.env.example` with placeholders, and keep `.env` in `.gitignore`.
 
 ## Phases
