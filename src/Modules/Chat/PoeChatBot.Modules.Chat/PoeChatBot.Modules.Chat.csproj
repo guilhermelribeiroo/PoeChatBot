@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PoeChatBot.Modules.Chat.Contracts\PoeChatBot.Modules.Chat.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\PoeChatBot.BuildingBlocks\PoeChatBot.BuildingBlocks.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PoeChatBot.UnitTests" />
+  </ItemGroup>
+</Project>
