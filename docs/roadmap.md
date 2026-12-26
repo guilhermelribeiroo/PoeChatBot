@@ -32,7 +32,7 @@ Source of task order for the agents. The current phase is declared in `AGENTS.md
   - Done when: OTLP exporter configured via `OTEL_EXPORTER_OTLP_ENDPOINT`; Aspire Dashboard (standalone) in compose; a chat request shows a trace with the LLM call; an ADR records the pipeline order and what each layer sees; sensitive data capture stays disabled.
   - Approval: OpenTelemetry packages.
   - Learn: tracing LLM calls and middleware ordering.
-- [ ] **P0.6 Minimal React UI**
+- [x] **P0.6 Minimal React UI**
   - Done when: `web/` (Vite + React + TypeScript strict) chat screen consumes `/api/chat/stream`, shows tokens as they arrive, supports cancel and handles the `error` event; typed API client; CORS only in Development; lint, build and tests pass.
   - Approval: npm dependencies (list them with purpose).
   - Learn: consuming SSE with `fetch` + `ReadableStream`.
