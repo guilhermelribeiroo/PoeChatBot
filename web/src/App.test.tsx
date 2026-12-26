@@ -179,6 +179,30 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByText('Erro: HTTP 502')).toBeInTheDocument());
   });
 
+  it('shows the backend error event, keeps partial text and re-enables sending', async () => {
+    const { stream } = mockStreamingFetch();
+    render(<App />);
+
+    submitMessage('Oi');
+    await waitFor(() => expect(screen.getByText('Respondendo…')).toBeInTheDocument());
+
+    act(() => {
+      stream.push('event: delta\ndata: parcial\n\n');
+      stream.push('event: error\ndata: An error occurred while generating the response.\n\n');
+      stream.close();
+    });
+
+    await waitFor(() =>
+      expect(
+        screen.getByText('Erro: An error occurred while generating the response.'),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByText('parcial')).toBeInTheDocument();
+    expect(screen.queryByText('Respondendo…')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cancelar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enviar' })).toBeEnabled();
+  });
+
   it('shows a friendly message on network failure and re-enables sending', async () => {
     mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));
     render(<App />);

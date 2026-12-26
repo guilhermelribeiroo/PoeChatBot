@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { streamChat } from './api/chat';
-import { AbortError, ApiError, NetworkError, isAbortError } from './api/errors';
+import { AbortError, ApiError, NetworkError, StreamError, isAbortError } from './api/errors';
 import type { ChatMessage } from './api/types';
 
 function describeError(error: unknown): string {
@@ -10,6 +10,9 @@ function describeError(error: unknown): string {
     return detail === undefined || detail === '' ? title : `${title}: ${detail}`;
   }
   if (error instanceof NetworkError) {
+    return error.message;
+  }
+  if (error instanceof StreamError) {
     return error.message;
   }
   return 'Erro inesperado.';

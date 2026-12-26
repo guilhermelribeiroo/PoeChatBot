@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { streamChat } from './chat';
-import { AbortError, ApiError, NetworkError } from './errors';
+import { AbortError, ApiError, NetworkError, StreamError } from './errors';
 
 type FetchMock = ReturnType<typeof vi.fn<typeof fetch>>;
 
@@ -330,5 +330,48 @@ describe('streamChat', () => {
     await expectation;
 
     expect(deltas).toEqual(['primeiro']);
+  });
+
+  it('throws StreamError with the server message on an error event and keeps earlier deltas', async () => {
+    installFetch(() =>
+      Promise.resolve(
+        sseResponse([
+          'event: delta\ndata: parcial\n\n',
+          'event: error\ndata: An error occurred while generating the response.\n\n',
+        ]),
+      ),
+    );
+    const deltas: string[] = [];
+
+    const error = await captureError(
+      streamChat('Oi', { onDelta: (text) => deltas.push(text), baseUrl: 'http://api.test' }),
+    );
+
+    expect(error).toBeInstanceOf(StreamError);
+    if (error instanceof StreamError) {
+      expect(error.name).toBe('StreamError');
+      expect(error.message).toBe('An error occurred while generating the response.');
+    }
+    expect(deltas).toEqual(['parcial']);
+  });
+
+  it('throws StreamError with a generic message when the error event has empty data', async () => {
+    installFetch(() => Promise.resolve(sseResponse(['event: error\ndata:\n\n'])));
+
+    const error = await captureError(streamChat('Oi', { onDelta: () => {}, baseUrl: 'http://api.test' }));
+
+    expect(error).toBeInstanceOf(StreamError);
+    expect((error as StreamError).message).not.toBe('');
+  });
+
+  it('tolerates a trailing done event', async () => {
+    installFetch(() =>
+      Promise.resolve(sseResponse(['event: delta\ndata: oi\n\nevent: done\ndata:\n\n'])),
+    );
+    const deltas: string[] = [];
+
+    await streamChat('Oi', { onDelta: (text) => deltas.push(text), baseUrl: 'http://api.test' });
+
+    expect(deltas).toEqual(['oi']);
   });
 });

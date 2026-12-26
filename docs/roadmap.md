@@ -24,7 +24,7 @@ Source of task order for the agents. The current phase is declared in `AGENTS.md
   - Done when: `Ai:Endpoint` and `Ai:ApiKey` are optional; without an endpoint the key is required; with a local endpoint a placeholder key is used; unit tests cover both; Development settings point to Ollama (`qwen3:8b`); `AGENTS.md` stack and secrets sections updated.
   - Approval: none expected (no new packages).
   - Learn: provider abstraction behind `IChatClient`.
-- [ ] **P0.4 Harden the chat endpoint**
+- [x] **P0.4 Harden the chat endpoint**
   - Done when: message length limit returns 400 ProblemDetails; SSE contract (data events, `done`, `error` with a generic message) documented in an ADR and implemented; a mid-stream failure emits `error`; `UserSecretsId` set in the Host; a test proves unhandled exceptions return `application/problem+json` 500 without internal details.
   - Approval: none.
   - Learn: designing a streaming contract and failure modes.
@@ -32,7 +32,7 @@ Source of task order for the agents. The current phase is declared in `AGENTS.md
   - Done when: OTLP exporter configured via `OTEL_EXPORTER_OTLP_ENDPOINT`; Aspire Dashboard (standalone) in compose; a chat request shows a trace with the LLM call; an ADR records the pipeline order and what each layer sees; sensitive data capture stays disabled.
   - Approval: OpenTelemetry packages.
   - Learn: tracing LLM calls and middleware ordering.
-- [ ] **P0.6 Minimal React UI**
+- [x] **P0.6 Minimal React UI**
   - Done when: `web/` (Vite + React + TypeScript strict) chat screen consumes `/api/chat/stream`, shows tokens as they arrive, supports cancel and handles the `error` event; typed API client; CORS only in Development; lint, build and tests pass.
   - Approval: npm dependencies (list them with purpose).
   - Learn: consuming SSE with `fetch` + `ReadableStream`.

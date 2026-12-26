@@ -26,6 +26,13 @@ export class AbortError extends Error {
   }
 }
 
+export class StreamError extends Error {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = 'StreamError';
+  }
+}
+
 export function isAbortError(error: unknown, signal?: AbortSignal): boolean {
   if (signal?.aborted === true) {
     return true;
