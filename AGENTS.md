@@ -75,7 +75,8 @@ npm run lint
 npm test
 ```
 
-- **Default validation for backend changes:** `dotnet build` + UnitTests + ArchitectureTests.
+- Default validation: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate.ps1`
+  (add `-SkipWeb` for backend-only changes)
 - Run IntegrationTests when persistence, ingestion, or retrieval changed.
 - **Never run `dotnet test` at the repository root**: it would include `PoeChatBot.Evals`.
 - `PoeChatBot.Evals` runs only when the user explicitly asks (it calls the real OpenAI API and costs money).
@@ -154,7 +155,7 @@ npm test
 
 ## Restrictions
 
-- Do not create git commits, push, or rewrite history; the user commits manually after each phase.
+- Only the `committer` agent may create commits, only when the user runs /commit. Push, PR and merge stay manual.
 - Do not run migrations or any destructive command against anything but the local docker database.
 - Do not run `dotnet ef database drop` or delete volumes without explicit approval.
 - Do not scaffold modules or features from later phases.
@@ -167,3 +168,8 @@ npm test
 - Architecture tests pass.
 - No secrets in the diff.
 - Relevant decisions are noted (ADR in `docs/decisions/` for significant ones).
+
+## Roadmap
+- Task order lives in `docs/roadmap.md`. One task per run.
+- A task's "Done when" is the acceptance baseline; extra ideas become follow-ups, not scope.
+- After all gates pass, the Developer ticks the task's checkbox (no other edit).
