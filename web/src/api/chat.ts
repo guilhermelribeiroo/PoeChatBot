@@ -1,8 +1,9 @@
-import { AbortError, ApiError, NetworkError, isAbortError } from './errors';
+import { AbortError, ApiError, NetworkError, StreamError, isAbortError } from './errors';
 import { createSseParser } from './sse';
 import type { ChatStreamOptions, ProblemDetails } from './types';
 
 const DEFAULT_BASE_URL = 'http://localhost:5080';
+const GENERIC_STREAM_ERROR = 'Ocorreu um erro ao gerar a resposta.';
 
 function resolveBaseUrl(baseUrl: string | undefined): string {
   const value = baseUrl ?? import.meta.env.VITE_API_BASE_URL ?? '';
@@ -104,9 +105,12 @@ export async function streamChat(message: string, options: ChatStreamOptions): P
     throw new NetworkError();
   }
 
+  let streamError: string | undefined;
   const parser = createSseParser((event) => {
     if (event.event === 'delta' || event.event === 'message') {
       onDelta(event.data);
+    } else if (event.event === 'error') {
+      streamError ??= event.data === '' ? GENERIC_STREAM_ERROR : event.data;
     }
   });
 
@@ -131,6 +135,9 @@ export async function streamChat(message: string, options: ChatStreamOptions): P
     }
     parser.push(decoder.decode());
     parser.end();
+    if (streamError !== undefined) {
+      throw new StreamError(streamError);
+    }
   } finally {
     try {
       await reader.cancel();
