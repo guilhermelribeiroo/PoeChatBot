@@ -25,3 +25,17 @@ secrets.json
 # OS
 .DS_Store
 Thumbs.db
+
+# OpenCode: dependências e artefatos locais (os commands em .opencode/commands/ continuam versionados)
+.opencode/node_modules/
+.opencode/bun.lock
+.opencode/package-lock.json
+
+# Overrides locais do Docker
+docker-compose.override.yml
+
+# TypeScript / testes do frontend
+*.tsbuildinfo
+web/coverage/
+playwright-report/
+test-results/
