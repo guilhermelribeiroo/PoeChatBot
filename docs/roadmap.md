@@ -20,7 +20,7 @@ Source of task order for the agents. The current phase is declared in `AGENTS.md
   - Done when: solution, Host, BuildingBlocks, unit and architecture test projects, compose with pgvector, `/health`.
 - [x] **P0.2 Chat module with SSE streaming**
   - Done when: `POST /api/chat/stream` streams the model answer through `IChatClient` with logging and telemetry pipeline; unit tests with a fake client; module architecture rules.
-- [ ] **P0.3 Configurable LLM provider**
+- [x] **P0.3 Configurable LLM provider**
   - Done when: `Ai:Endpoint` and `Ai:ApiKey` are optional; without an endpoint the key is required; with a local endpoint a placeholder key is used; unit tests cover both; Development settings point to Ollama (`qwen3:8b`); `AGENTS.md` stack and secrets sections updated.
   - Approval: none expected (no new packages).
   - Learn: provider abstraction behind `IChatClient`.
