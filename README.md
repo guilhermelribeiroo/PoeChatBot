@@ -32,3 +32,7 @@ Nunca commite chaves. A chave da OpenAI (a partir da Fase 0, parte 2):
 dotnet user-secrets init --project src/PoeChatBot.Host
 dotnet user-secrets set "OPENAI_API_KEY" "<sua-chave>" --project src/PoeChatBot.Host
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
